@@ -1,0 +1,21 @@
+{
+  "signalingUrl": "peerjs",
+  "castReceiverAppId": "385EDE7D",
+  "iceServers": [
+    {
+      "urls": [
+        "stun:stun.l.google.com:19302",
+        "stun:stun1.l.google.com:19302"
+      ]
+    },
+    {
+      "urls": [
+        "turn:turn.ehsankia.com:3478?transport=udp",
+        "turn:turn.ehsankia.com:3478?transport=tcp",
+        "turns:turn.ehsankia.com:5349?transport=tcp"
+      ],
+      "username": "boggle",
+      "credential": "d3e281c4c39805c4f91438ca553ba33f097068355bfd276e"
+    }
+  ]
+}
