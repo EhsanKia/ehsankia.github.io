@@ -6,14 +6,20 @@
  * HTML by build.py, so every deploy lands in a fresh cache and the old one is
  * dropped on activate.
  */
-const CACHE = 'boggle-c1c0184595df';
+const CACHE = 'boggle-4fef9f997974';
 const ASSETS = [
   './',
   './index.html',
+  './tv.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
   './icon-180.png',
+  './audio-round.mp3',
+  './audio-hurry.mp3',
+  './audio-bed.mp3',
+  './audio-bed-uniq.mp3',
+  './audio-applause.mp3',
 ];
 
 self.addEventListener('install', e => {
@@ -68,13 +74,13 @@ self.addEventListener('fetch', e => {
 
   // ignoreSearch: invite links arrive as ?r=CODE and must still hit the shell.
   e.respondWith((async () => {
-    const hit = await caches.match(req, { ignoreSearch: true });
+    const hit = await caches.match(req, { cacheName: CACHE, ignoreSearch: true });
     if (hit) return hit;
     try {
       return await fetch(req);
     } catch (err) {
       if (req.mode === 'navigate') {
-        const shell = await caches.match('./index.html');
+        const shell = await caches.match('./index.html', { cacheName: CACHE });
         if (shell) return shell;
       }
       throw err;
