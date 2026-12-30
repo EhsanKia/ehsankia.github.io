@@ -6,7 +6,7 @@
  * HTML by build.py, so every deploy lands in a fresh cache and the old one is
  * dropped on activate.
  */
-const CACHE = 'boggle-7f3a089c98f2';
+const CACHE = 'boggle-575194d0314c';
 const ASSETS = [
   './',
   './index.html',
